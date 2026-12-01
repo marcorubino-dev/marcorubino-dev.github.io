@@ -745,13 +745,17 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 /* Contact: align the form with the site's dark service-card palette */
 #inner-wrap .kb-row-layout-id135_d99415-7e > .kt-row-column-wrap {
   display: grid !important;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: clamp(24px, 4vw, 56px);
+  gap: clamp(36px, 5vw, 64px);
 }
 
-#inner-wrap .kb-row-layout-id135_d99415-7e > .kt-row-column-wrap > .kadence-column135_8a56f2-0f {
+#inner-wrap .kb-row-layout-id135_d99415-7e > .kt-row-column-wrap > .kadence-column135_8a56f2-0f,
+#inner-wrap .kb-row-layout-id135_d99415-7e > .kt-row-column-wrap > .kadence-column135_0c0a07-95 {
+  width: 100%;
+  max-width: 860px;
   min-width: 0;
+  margin-inline: auto;
 }
 
 #inner-wrap .kadence-column135_8a56f2-0f > .kt-inside-inner-col {
@@ -777,10 +781,34 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
   border-radius: 0;
   background: transparent;
   box-shadow: none;
+  container-type: inline-size;
+}
+
+.kadence-form-135_47c460-36 .kb-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 24px;
+  row-gap: 0;
 }
 
 .kadence-form-135_47c460-36 .kb-form .kadence-blocks-form-field {
+  min-width: 0;
   margin-bottom: 18px;
+}
+
+/* Keep the message, collaboration type, privacy note and submit action full-width. */
+.kadence-form-135_47c460-36 .kb-form .kb-form-field-4,
+.kadence-form-135_47c460-36 .kb-form .kb-form-field-5,
+.kadence-form-135_47c460-36 .kb-form .contact-form-privacy-note,
+.kadence-form-135_47c460-36 .kb-form .kb-submit-field {
+  grid-column: 1 / -1;
+}
+
+/* Use two field columns only when the form container has enough room. */
+@container (min-width: 680px) {
+  .kadence-form-135_47c460-36 .kb-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .kadence-form-135_47c460-36 .kb-form .kadence-blocks-form-field > label {
@@ -927,8 +955,8 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
   outline-offset: 3px;
 }
 
-#inner-wrap .kb-row-layout-id135_d99415-7e > .kt-row-column-wrap > .wp-block-kadence-column:nth-child(2) {
-  padding-top: clamp(8px, 2vw, 24px);
+#inner-wrap .kb-row-layout-id135_d99415-7e > .kt-row-column-wrap > .kadence-column135_0c0a07-95 {
+  padding-top: 0;
 }
 
 /* Subtle entrance motion; honor the visitor's motion preference */
@@ -948,7 +976,6 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 
 @media (max-width: 767px) {
   #inner-wrap .kb-row-layout-id135_d99415-7e > .kt-row-column-wrap {
-    grid-template-columns: minmax(0, 1fr);
     gap: 28px;
   }
 
