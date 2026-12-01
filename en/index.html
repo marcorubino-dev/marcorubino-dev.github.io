@@ -951,6 +951,13 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 #portfolio .portfolio-thumbnail img{display:block;width:100%;height:auto;border-radius:7px}
 #portfolio .portfolio-thumbnail:focus-visible{outline:2px solid #4DA3FF;outline-offset:4px;border-radius:7px}
 #portfolio .mws-project-navigation{font-size:13px}
+/* PORTFOLIO — unified gallery and project navigation controls */
+#portfolio .mws-gallery-arrow{width:46px;height:46px;opacity:.96;border-color:rgba(255,255,255,.38);background:rgba(11,17,32,.88)}
+#portfolio .mws-gallery-arrow:focus-visible,#portfolio .mws-project-arrow:focus-visible{outline:3px solid #8CC5FF;outline-offset:3px}
+#portfolio .mws-project-navigation{gap:12px;margin:16px 0 18px}
+#portfolio .mws-project-arrow{width:auto;min-width:40px;height:40px;padding:0 11px;gap:7px;border-radius:8px;font-size:12px;font-weight:600}
+#portfolio .mws-project-arrow svg{width:16px;height:16px}
+@media(max-width:640px){#portfolio .mws-project-navigation{gap:8px}#portfolio .mws-project-arrow{padding:0 9px}}
 
 /* Sobre mí: ancho de lectura y ritmo tipográfico */
 #Sobremi h2{font-size:clamp(28px,3.2vw,40px);line-height:1.22}
