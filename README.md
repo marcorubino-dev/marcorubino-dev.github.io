@@ -1,52 +1,61 @@
 # Marco Rubino — WordPress Developer
 
-Repositorio del sitio profesional [marcodeveloper.online](https://marcodeveloper.online/).
+Repositorio de la versión estática publicada de [marcodeveloper.online](https://marcodeveloper.online/).
 
-Este proyecto contiene la versión estática publicada del portfolio y sus recursos asociados. El sitio presenta servicios de desarrollo y soporte técnico WordPress, trabajos seleccionados y páginas de contacto para clientes directos y agencias.
+El sitio funciona como punto de entrada comercial de **Marco WordPress Solutions (MWS)**: desarrollo, soporte técnico y resolución de problemas en WordPress y WooCommerce. La propuesta prioriza intervenciones verificables, criterio técnico y cambios acotados.
 
-## Contenido
+## Propuesta profesional
 
-- Sitio principal en español e inglés.
-- Páginas de servicios y colaboración para agencias.
+- **Soporte y diagnóstico:** análisis de errores, conflictos y comportamientos inesperados.
+- **WooCommerce:** catálogo, productos, carrito, checkout y personalizaciones.
+- **Desarrollo técnico:** funcionalidades, integraciones y mejoras específicas.
+- **Colaboración con agencias:** apoyo técnico externo y trabajo white-label.
+
+Método de trabajo: **Observar → Aislar → Diagnosticar → Corregir → Verificar**.
+
+## Demos y soluciones
+
+La estrategia de presentación evoluciona desde una galería de sitios realizados hacia **demos funcionales que muestran soluciones concretas**. Cada demo debe permitir explorar una experiencia realista y, cuando corresponda, enlazar a su repositorio de código.
+
+Los proyectos independientes se mantienen separados del contenido exportado de WordPress. El micrositio de Traslasierra Tango es un ejemplo de este tipo de recurso.
+
+## Estructura del repositorio
+
+- Sitio principal y páginas comerciales en español e inglés.
+- Páginas de colaboración para agencias en Argentina, España y Estados Unidos.
 - Formularios y recursos de contacto.
-- Casos de portfolio y recursos visuales.
-- Recursos independientes, incluido el micrositio de Traslasierra Tango.
+- Micrositios y demos independientes.
+- Recursos estáticos exportados desde WordPress.
 
 ## Publicación
 
 El sitio se publica mediante **GitHub Pages** desde la rama `main`, utilizando el dominio personalizado configurado en `CNAME`.
 
-La mayor parte del HTML del portfolio proviene de una exportación estática de WordPress. Por eso, el sitio WordPress de origen es la fuente de verdad para el contenido y el diseño de esas páginas.
+La mayor parte del HTML del sitio principal proviene de una exportación estática de WordPress. El sitio WordPress de origen es la fuente de verdad para el contenido y el diseño de esas páginas.
 
 ### Criterio para realizar cambios
 
 1. Identificar si el archivo pertenece a la exportación de WordPress o a un recurso independiente.
 2. Para cambios de contenido o diseño del sitio principal, modificar la fuente correspondiente en WordPress y volver a exportar.
 3. Evitar editar directamente HTML generado cuando el cambio deba persistir en futuras exportaciones.
-4. Mantener separados los recursos independientes y comprobar sus rutas antes de publicar.
-5. Revisar navegación, enlaces, formularios y visualización responsive en español e inglés.
+4. Mantener los micrositios, demos y documentación independiente bajo control del repositorio.
+5. Comprobar rutas, navegación, formularios y visualización responsive antes de publicar.
 
-## Desarrollo
+## Verificaciones antes de integrar cambios
 
-El contenido estático actual no requiere un proceso general de compilación ni dependencias de Node.js o PHP para publicarse.
-
-Antes de integrar cambios, comprobar:
-
-- Rutas relativas y enlaces internos.
-- Recursos CSS, JavaScript e imágenes.
-- Comportamiento de los formularios y sus servicios externos.
+- Rutas relativas, enlaces internos y enlaces externos.
+- Carga de CSS, JavaScript e imágenes.
 - Navegación entre idiomas.
+- Comportamiento real de formularios y servicios externos.
 - Visualización en escritorio y dispositivos móviles.
-
-## Alcance del repositorio
-
-Este repositorio contiene los archivos publicados, no el proyecto WordPress editable ni una instalación de WordPress completa. Las modificaciones realizadas aquí deben respetar la separación entre contenido exportado y recursos mantenidos directamente en el repositorio.
+- Coherencia entre la propuesta comercial, los servicios y las demos publicadas.
 
 ## Contacto
 
-- **Portfolio:** [marcodeveloper.online](https://marcodeveloper.online/)
+- **Sitio:** [marcodeveloper.online](https://marcodeveloper.online/)
 - **LinkedIn:** [Marco Rubino](https://www.linkedin.com/in/marco-rubino19/)
 - **GitHub:** [marcorubino-dev](https://github.com/marcorubino-dev)
+- **Laboratorio de demos:** [MR-Web Lab](https://github.com/mrubino17/MR-Web-Lab)
 
 ---
 
