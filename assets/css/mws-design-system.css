@@ -1,8 +1,58 @@
-/* MWS Design System — shared visual foundations */
-:root{--mws-ink:#0B1120;--mws-surface:#111827;--mws-surface-raised:#172235;--mws-blue:#3B82C4;--mws-blue-bright:#4DA3FF;--mws-muted:#94AFC7;--mws-text:#F1F5F9;--mws-border:rgba(148,175,199,.18);--mws-font-family:'Montserrat',Arial,sans-serif;--mws-radius-control:6px;--mws-radius-card:10px}
-html{scroll-behavior:smooth}body{font-family:var(--mws-font-family)}
-:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--mws-blue-bright);outline-offset:4px}
-button,input,select,textarea{font:inherit}
-:is(.wp-block-button__link,.kb-button,.kb-btn,.mws-hero-button,.mws-agency-trigger,.nav-contact,.action-primary){border-radius:var(--mws-radius-control)}
-:is(.mws-service-card,.mws-solution-card,.project-card,.tool-card,.kt-info-box){border-radius:var(--mws-radius-card)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+/* MWS Design System — shared tokens and accessible component foundations */
+:root{
+  --mws-ink:#0B1120;
+  --mws-surface:#111827;
+  --mws-surface-raised:#172235;
+  --mws-blue:#3B82C4;
+  --mws-blue-bright:#4DA3FF;
+  --mws-muted:#94AFC7;
+  --mws-text:#F1F5F9;
+  --mws-border:rgba(148,175,199,.18);
+  --mws-font-family:'Montserrat',Arial,sans-serif;
+  --mws-radius-control:6px;
+  --mws-radius-card:10px;
+  --mws-space-1:4px;
+  --mws-space-2:8px;
+  --mws-space-3:12px;
+  --mws-space-4:16px;
+  --mws-space-6:24px;
+  --mws-space-8:32px;
+  --mws-space-12:48px;
+  --global-palette1:var(--mws-blue);
+  --global-palette2:var(--mws-blue-bright);
+  --global-palette3:var(--mws-ink);
+  --global-palette4:var(--mws-surface);
+  --global-palette5:var(--mws-surface-raised);
+  --global-palette6:var(--mws-muted);
+  --global-palette7:var(--mws-text);
+  --global-body-font-family:var(--mws-font-family);
+  --global-heading-font-family:var(--mws-font-family);
+  --global-primary-nav-font-family:var(--mws-font-family);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--mws-font-family)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid var(--mws-blue-bright);
+  outline-offset:4px;
+}
+:where(button,.kb-button,.wp-block-button__link,.wp-element-button,.mws-hero-button,.mws-agency-trigger,.nav-contact,.action-primary){
+  border-radius:var(--mws-radius-control);
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+:where(input:not([type="checkbox"]):not([type="radio"]),select,textarea){
+  font:inherit;
+  border-radius:var(--mws-radius-control);
+}
+:where(.mws-service-card,.mws-solution-card,.project-card,.tool-card,.kt-info-box){
+  border-radius:var(--mws-radius-card);
+}
+img{max-width:100%;height:auto}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+  }
+}
