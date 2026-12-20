@@ -28,3 +28,12 @@
 .schefferlii-art>em{position:absolute;bottom:15px;left:40px;color:#45362d;font-size:8px;font-style:normal;letter-spacing:.14em}
 @media(max-width:850px){.raices-visual,.schefferlii-visual{height:235px}}
 @media(max-width:640px){.raices-visual,.schefferlii-visual{height:250px}}
+
+/* Samanta Pereira — visual de propuesta */
+.samanta-visual{background:linear-gradient(135deg,#faf8f5,#e9dfd2)}
+.samanta-art{position:absolute;inset:0;padding:24px 26px;color:#382b27;background:radial-gradient(circle at 83% 80%,rgba(166,112,13,.17),transparent 38%)}
+.samanta-art>small{font-size:7px;letter-spacing:.13em;color:#947b60}
+.samanta-art>b{display:block;margin-top:31px;font:500 38px/1 Georgia,serif;color:#592222}
+.samanta-art>b em{font-style:italic;color:#a6700d}
+.samanta-art>span{display:block;margin-top:10px;font:12px/1.5 Georgia,serif;color:#6e6259}
+.samanta-art>i{position:absolute;bottom:18px;left:26px;font-style:normal;font-size:7px;letter-spacing:.14em;color:#947b60}
