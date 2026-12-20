@@ -50,3 +50,18 @@
 @media(max-width:900px){.mws-solutions-heading{gap:36px}.mws-solutions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mws-solution-card:last-child{grid-column:1/-1}.mws-solution-card:last-child .mws-solution-visual{height:190px}}
 @media(max-width:620px){.mws-solutions-preview{padding:66px 18px}.mws-solutions-heading{grid-template-columns:1fr;gap:17px;margin-bottom:28px}.mws-solutions-heading h2{font-size:36px}.mws-solutions-intro p{font-size:13px}.mws-solutions-grid{grid-template-columns:1fr;gap:15px}.mws-solution-card:last-child{grid-column:auto}.mws-solution-card:last-child .mws-solution-visual{height:218px}.mws-solution-visual{height:218px}.mws-solution-body{padding:19px}.mws-solutions-footer{align-items:flex-start;flex-direction:column;gap:12px}}
 @media(prefers-reduced-motion:reduce){.mws-solution-card{transition:none}.mws-solution-card:hover{transform:none}}
+
+/* MWS design system — additional featured demo previews */
+.mws-visual-raices{background:linear-gradient(135deg,#243b31 0%,#697d68 58%,#d9d0be 100%)}
+.mws-raices-sun{position:absolute;top:58px;right:58px;width:70px;height:70px;border-radius:50%;background:#e9dfc8;opacity:.92}
+.mws-raices-hills{position:absolute;left:-8%;right:-8%;bottom:-1px;height:57%;background:#263b32;clip-path:polygon(0 48%,18% 27%,33% 49%,48% 8%,62% 40%,78% 13%,100% 45%,100% 100%,0 100%)}
+.mws-raices-house{position:absolute;right:23%;bottom:35px;width:76px;height:52px;background:#f4f1e9;border:2px solid #263b32;clip-path:polygon(0 36%,50% 0,100% 36%,100% 100%,0 100%)}
+.mws-raices-brand{position:absolute;left:24px;top:47px;color:#f4f1e9;font-size:18px;font-weight:750;letter-spacing:.1em}
+.mws-raices-brand small{display:block;margin-top:4px;font-size:8px;letter-spacing:.22em}
+.mws-visual-schefferlii{background:linear-gradient(135deg,#e9dfd0,#c9ad91 58%,#9c7a62)}
+.mws-schefferlii-frame{position:absolute;inset:43px 22px 20px;border:1px solid rgba(71,54,43,.42);background:repeating-linear-gradient(135deg,rgba(255,255,255,.2) 0 2px,transparent 2px 11px)}
+.mws-schefferlii-mark{position:absolute;top:57px;left:38px;color:#45362d;font-family:Georgia,serif;font-size:20px;letter-spacing:-.04em}
+.mws-schefferlii-copy{position:absolute;left:39px;top:103px;color:#45362d;font-family:Georgia,serif;font-size:21px;line-height:1.1}
+.mws-schefferlii-copy em{font-size:11px;font-weight:400}
+.mws-visual-raices .mws-techstore-chip,.mws-visual-schefferlii .mws-techstore-chip{color:rgba(255,255,255,.88)}
+@media(max-width:620px){.mws-raices-sun{right:42px;top:62px}.mws-raices-house{right:20%;bottom:34px}}
