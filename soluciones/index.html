@@ -17,16 +17,26 @@
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Marco WordPress Solutions, inicio">
-        <span class="brand-mark">M<span>W</span></span>
-        <span class="brand-name"><strong>MARCO RUBINO</strong><small>WORDPRESS SOLUTIONS</small></span>
+      <a class="brand" href="/" aria-label="Marco Developer, inicio">
+        <img src="/wp-content/uploads/2026/09/cropped-main-logo-marco-developer2.png" alt="Marco Developer" width="48" height="48">
       </a>
-      <nav aria-label="Navegación principal">
-        <a href="/">Inicio</a>
-        <a href="#experiencias">Demos</a>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#herramientas">Herramientas</a>
-        <a class="nav-contact" href="/contacto/">Hablemos <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="main-navigation" aria-label="Navegación principal">
+        <a href="/">Home</a>
+        <a href="/#servicios">Servicios</a>
+        <div class="nav-dropdown">
+          <a href="/agencias-ar/">Para agencias</a>
+          <div class="nav-submenu">
+            <a href="/agencias-ar/">Agencias de Argentina</a>
+            <a href="/agencias-es/">Agencias de España</a>
+            <a href="/agencies-us/">Agencies in the United States</a>
+          </div>
+        </div>
+        <a href="/contacto/">Contacto</a>
+        <a href="/soluciones/" aria-current="page">Soluciones</a>
+        <a href="/#Sobremi">Sobre mí</a>
       </nav>
     </div>
   </header>
@@ -110,5 +120,18 @@
     </section>
   </main>
   <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="/"><span class="brand-mark">M<span>W</span></span><span class="brand-name"><strong>MARCO RUBINO</strong><small>WORDPRESS SOLUTIONS</small></span></a><p>Observar → Aislar → Diagnosticar → Corregir → Verificar.</p><a href="/">Volver al sitio principal ↗</a></div></footer>
+  <script>
+    (() => {
+      const button = document.querySelector('.menu-toggle');
+      const navigation = document.querySelector('#main-navigation');
+      if (!button || !navigation) return;
+      button.addEventListener('click', () => {
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!expanded));
+        button.setAttribute('aria-label', expanded ? 'Abrir menú' : 'Cerrar menú');
+        navigation.classList.toggle('is-open', !expanded);
+      });
+    })();
+  </script>
 </body>
 </html>
