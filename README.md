@@ -21,6 +21,8 @@ Los proyectos independientes se mantienen separados del contenido exportado de W
 
 ## Estructura del repositorio
 
+- Sección independiente `/desarrollo/` para presentar herramientas, plugins y proyectos técnicos con enlaces a ambos perfiles GitHub.
+- Página `/soluciones/` para demos, experiencias web y casos aplicados.
 - Sitio principal y páginas comerciales en español e inglés.
 - Páginas de colaboración para agencias en Argentina, España y Estados Unidos.
 - Formularios y recursos de contacto.
