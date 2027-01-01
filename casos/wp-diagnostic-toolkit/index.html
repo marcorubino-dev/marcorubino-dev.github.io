@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1120">
+  <meta name="description" content="Caso técnico de WP Diagnostic Toolkit: arquitectura modular, diagnósticos read-only, normalización de resultados y pruebas automatizadas para WordPress.">
+  <link rel="canonical" href="https://marcodeveloper.online/casos/wp-diagnostic-toolkit/">
+  <title>WP Diagnostic Toolkit | Caso técnico — Marco Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;650;700;750&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../soluciones/style.css">
+  <link rel="stylesheet" href="../../assets/css/mws-design-system.css?ver=1.0.1">
+  <style>
+    :root{color-scheme:dark}
+    body{background:#0B1120;color:#F1F5F9;font-family:Montserrat,system-ui,sans-serif}
+    .case-wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+    .case-hero{padding:76px 0 64px;background:radial-gradient(ellipse at 85% 20%,rgba(59,130,196,.2),transparent 42%),#0B1120}
+    .case-kicker,.case-label{color:#79baff;font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .case-hero h1{max-width:850px;margin:18px 0;font-size:clamp(2.5rem,6vw,5rem);line-height:1.04;letter-spacing:-.055em}
+    .case-hero h1 em,.case-section h2 em{color:#79baff;font-style:normal}
+    .case-lead{max-width:780px;color:#c4d1df;font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.8}
+    .case-meta,.case-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+    .case-meta span,.case-tags span{border:1px solid rgba(148,175,199,.25);border-radius:999px;padding:8px 12px;color:#c4d1df;font-size:.78rem}
+    .case-section{padding:58px 0;border-top:1px solid rgba(148,175,199,.16)}
+    .case-section h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15;letter-spacing:-.04em;margin:10px 0 20px}
+    .case-section p{max-width:790px;color:#c4d1df;line-height:1.85}
+    .case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+    .case-panel{padding:24px;border:1px solid rgba(148,175,199,.2);border-radius:16px;background:rgba(17,24,39,.72)}
+    .case-panel h3{margin:0 0 12px;font-size:1rem}
+    .case-panel p{margin:0;font-size:.94rem}
+    .case-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 0;padding:0;list-style:none}
+    .case-steps li{padding:16px 12px;border-top:2px solid #3B82C4;background:rgba(17,24,39,.72);border-radius:0 0 10px 10px}
+    .case-steps b{display:block;color:#79baff;font-size:.72rem;margin-bottom:8px}
+    .case-steps span{font-size:.86rem;font-weight:650}
+    .case-note{padding:18px 20px;border-left:3px solid #3B82C4;background:rgba(17,24,39,.7);color:#c4d1df;line-height:1.7}
+    .case-code{margin-top:24px;padding:20px;border:1px solid rgba(148,175,199,.2);border-radius:12px;background:#080e19;color:#c4d1df;overflow:auto;font: .85rem/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+    .case-cta{padding:44px 0 72px}
+    .case-cta-inner{padding:32px;border:1px solid rgba(77,163,255,.3);border-radius:18px;background:linear-gradient(120deg,rgba(59,130,196,.16),rgba(17,24,39,.7))}
+    .case-cta h2{font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 12px}
+    .case-cta p{max-width:700px;color:#c4d1df;line-height:1.8}
+    .case-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+    .case-actions a{display:inline-flex;align-items:center;justify-content:center;padding:13px 18px;border-radius:8px;text-decoration:none;font-weight:700}
+    .case-primary{background:#3B82C4;color:white}
+    .case-secondary{border:1px solid rgba(148,175,199,.35);color:#F1F5F9}
+    .case-footer{padding:24px 0 34px;border-top:1px solid rgba(148,175,199,.16);color:#94AFC7;font-size:.82rem}
+    @media(max-width:700px){.case-hero{padding:54px 0 44px}.case-grid{grid-template-columns:1fr}.case-steps{grid-template-columns:1fr 1fr}.case-wrap{width:min(100% - 32px,1080px)}.case-panel{padding:20px}.case-cta-inner{padding:24px}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Marco Developer, inicio"><img src="/wp-content/uploads/2026/09/cropped-main-logo-marco-developer2.png" alt="Marco Developer" width="48" height="48"></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+      <nav id="main-navigation" aria-label="Navegación principal">
+        <a href="/">Home</a><a href="/#servicios">Servicios</a>
+        <div class="nav-dropdown"><a href="/agencias-ar/">Para agencias</a><div class="nav-submenu"><a href="/agencias-ar/">Agencias de Argentina</a><a href="/agencias-es/">Agencias de España</a><a href="/agencies-us/">Agencies in the United States</a></div></div>
+        <a href="/contacto/">Contacto</a><a href="/soluciones/">Soluciones</a><a href="/desarrollo/">Desarrollo</a><a href="/#Sobremi">Sobre mí</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="case-hero"><div class="case-wrap">
+      <p class="case-kicker">PROYECTO PROPIO · PLUGIN WORDPRESS · PHP</p>
+      <h1>WP Diagnostic Toolkit:<br><em>diagnóstico con evidencia.</em></h1>
+      <p class="case-lead">Un plugin en desarrollo para reunir señales técnicas de una instalación WordPress en un panel organizado. El objetivo es facilitar la investigación de incidencias mediante comprobaciones modulares, resultados normalizados y límites explícitos de seguridad.</p>
+      <div class="case-meta"><span>WordPress</span><span>PHP 7.4+</span><span>Arquitectura modular</span><span>Read-only</span><span>v0.3.1 · desarrollo</span></div>
+    </div></section>
+
+    <section class="case-section"><div class="case-wrap">
+      <p class="case-label">01 / PROBLEMA</p><h2>El diagnóstico empieza por <em>entender el entorno.</em></h2>
+      <p>Cuando un sitio presenta errores, conflictos o comportamientos inesperados, la investigación suele requerir revisar información dispersa: versiones, plugins activos, tema, configuración del servidor, conectividad y señales de compatibilidad. WP Diagnostic Toolkit organiza parte de esa información para ofrecer un punto de partida más consistente.</p>
+      <div class="case-grid">
+        <article class="case-panel"><h3>Problema abordado</h3><p>Reducir la dispersión de información técnica durante la primera inspección de un entorno WordPress.</p></article>
+        <article class="case-panel"><h3>Alcance deliberado</h3><p>Observar y presentar señales. El plugin no aplica reparaciones, no modifica la configuración y no reemplaza una auditoría completa.</p></article>
+      </div>
+    </div></section>
+
+    <section class="case-section"><div class="case-wrap">
+      <p class="case-label">02 / SOLUCIÓN</p><h2>Comprobaciones independientes. <em>Resultados consistentes.</em></h2>
+      <p>El toolkit utiliza módulos de diagnóstico que comparten un contrato de resultados. Un administrador puede revisar el resumen y acceder a pantallas específicas para interpretar valores, estados, recomendaciones y evidencias disponibles.</p>
+      <div class="case-grid">
+        <article class="case-panel"><h3>Entorno y compatibilidad</h3><p>Versiones de WordPress y PHP, configuración de depuración, memoria, loopback, actualizaciones y requisitos declarados.</p></article>
+        <article class="case-panel"><h3>Servidor y conectividad</h3><p>Configuración PHP, extensiones, límites de recursos, respuestas HTTP, disponibilidad HTTPS y señales SSL básicas.</p></article>
+        <article class="case-panel"><h3>Componentes instalados</h3><p>Plugins activos, tema activo, metadatos disponibles y señales iniciales de WooCommerce y plugins multilingües seleccionados.</p></article>
+        <article class="case-panel"><h3>Filesystem y Debug Center</h3><p>Espacio disponible y metadatos acotados del destino de logs. El Debug Center no lee ni expone el contenido de archivos de log.</p></article>
+      </div>
+    </div></section>
+
+    <section class="case-section"><div class="case-wrap">
+      <p class="case-label">03 / ARQUITECTURA</p><h2>Separar la lógica de diagnóstico de <em>la interfaz.</em></h2>
+      <p>La arquitectura mantiene los módulos desacoplados y centraliza la normalización, ejecución y presentación de resultados. Esto permite aislar fallos de módulos y conservar los resultados válidos de otros diagnósticos.</p>
+      <pre class="case-code">WP Diagnostic Toolkit
+├── Core
+│   ├── DiagnosticInterface
+│   ├── DiagnosticManager
+│   ├── RuleResult
+│   ├── LegacyResultAdapter
+│   └── DiagnosticResultPresenter
+├── Diagnostics
+│   ├── Environment / HTTP & SSL
+│   ├── Plugins / Theme / Server
+│   ├── Disk Space
+│   └── WooCommerce & Multilingual
+├── Debug
+│   ├── DebugConfigurationInspector
+│   └── DebugLogTargetInspector
+└── Admin
+    ├── Dashboard
+    ├── Module screens
+    └── Settings</pre>
+      <div class="case-grid">
+        <article class="case-panel"><h3>Contrato normalizado</h3><p>RuleResult define identificador, título, estado, severidad, confianza, descripción, valor, recomendación, evidencia y módulo de origen.</p></article>
+        <article class="case-panel"><h3>Aislamiento de fallos</h3><p>DiagnosticManager representa errores de ejecución y resultados inválidos sin descartar automáticamente los resultados válidos de otros módulos.</p></article>
+      </div>
+    </div></section>
+
+    <section class="case-section"><div class="case-wrap">
+      <p class="case-label">04 / VALIDACIÓN</p><h2>Probar comportamientos, no solamente <em>pantallas.</em></h2>
+      <p>El repositorio incluye pruebas PHP CLI para contratos de resultados, ejecución de módulos, renderizado administrativo, diagnósticos del entorno, HTTP/SSL, filesystem, actualizaciones y límites del Debug Center. GitHub Actions ejecuta validación de sintaxis y pruebas en una matriz de PHP 7.4 a 8.4.</p>
+      <ol class="case-steps"><li><b>01</b><span>Contrato de resultados</span></li><li><b>02</b><span>Ejecución modular</span></li><li><b>03</b><span>Casos de regresión</span></li><li><b>04</b><span>CI multi-PHP</span></li></ol>
+      <div class="case-note" style="margin-top:24px">Estas pruebas utilizan respuestas controladas y stubs para APIs de WordPress. No equivalen a una validación de integración en todos los hostings, proxies, configuraciones DNS o entornos reales.</div>
+    </div></section>
+
+    <section class="case-section"><div class="case-wrap">
+      <p class="case-label">05 / ESTADO Y LIMITACIONES</p><h2>Un proyecto en desarrollo, con <em>límites explícitos.</em></h2>
+      <div class="case-note">Versión documentada: 0.3.1. El toolkit es una ayuda de diagnóstico, no una plataforma de monitoreo, un escáner de seguridad integral ni una herramienta de reparación automática. La API pública de integración y el motor de acciones complementario siguen siendo propuestas de arquitectura, no capacidades disponibles en esta versión.</div>
+      <p>El siguiente trabajo se concentra en mejorar la precisión y confiabilidad de los diagnósticos existentes antes de ampliar el conjunto de funcionalidades. La compatibilidad final debe evaluarse en la instalación concreta.</p>
+    </div></section>
+
+    <section class="case-cta"><div class="case-wrap"><div class="case-cta-inner">
+      <p class="case-label">¿NECESITÁS INVESTIGAR UN PROBLEMA EN WORDPRESS?</p><h2>Un diagnóstico útil empieza con evidencia.</h2>
+      <p>Si tu sitio presenta errores, conflictos o comportamientos inesperados, podemos delimitar el problema y definir una intervención técnica con alcance claro.</p>
+      <div class="case-actions"><a class="case-primary" href="/contacto/">Consultar una intervención ↗</a><a class="case-secondary" href="https://github.com/marcorubino-dev/wp-diagnostic-toolkit" target="_blank" rel="noopener noreferrer">Revisar repositorio ↗</a></div>
+    </div></div></section>
+  </main>
+  <footer class="case-footer"><div class="case-wrap">© 2027 Marco Developer · <a href="/desarrollo/">Volver a desarrollo técnico</a></div></footer>
+  <script>
+    const menuToggle=document.querySelector('.menu-toggle');
+    const navigation=document.querySelector('#main-navigation');
+    if(menuToggle&&navigation){menuToggle.addEventListener('click',()=>{const expanded=menuToggle.getAttribute('aria-expanded')==='true';menuToggle.setAttribute('aria-expanded',String(!expanded));menuToggle.setAttribute('aria-label',expanded?'Abrir menú':'Cerrar menú');navigation.classList.toggle('is-open',!expanded);});}
+  </script>
+</body>
+</html>
